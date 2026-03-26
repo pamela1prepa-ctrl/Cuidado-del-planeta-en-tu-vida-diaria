@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuidado del Planeta en la Vida Diaria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:wght@300;400;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ───────── RESET & VARIABLES ───────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde-oscuro:  #1a3a2a;
+      --verde-medio:   #2d6a4f;
+      --verde-claro:   #52b788;
+      --verde-menta:   #95d5b2;
+      --crema:         #f5f0e8;
+      --crema-oscura:  #e8e0cc;
+      --tierra:        #8b6914;
+      --tierra-claro:  #c4a535;
+      --blanco:        #fdfdf8;
+      --gris-texto:    #2c2c2c;
+      --gris-suave:    #6b6b6b;
+
+      --fuente-titulo: 'Playfair Display', Georgia, serif;
+      --fuente-cuerpo: 'Source Serif 4', serif;
+      --fuente-etiq:   'Barlow Condensed', sans-serif;
+
+      --radio:     6px;
+      --sombra-sm: 0 2px 12px rgba(26,58,42,.12);
+      --sombra-md: 0 6px 30px rgba(26,58,42,.18);
+      --sombra-lg: 0 16px 60px rgba(26,58,42,.25);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--fuente-cuerpo);
+      background: var(--crema);
+      color: var(--gris-texto);
+      overflow-x: hidden;
+    }
+
+    /* ───────── NAVBAR ───────── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--verde-oscuro);
+      border-bottom: 3px solid var(--tierra-claro);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 58px;
+      box-shadow: var(--sombra-md);
+    }
+
+    .navbar__logo {
+      font-family: var(--fuente-etiq);
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--tierra-claro);
+    }
+
+    .navbar__links {
+      display: flex;
+      gap: clamp(.8rem, 2vw, 2rem);
+      list-style: none;
+    }
+
+    .navbar__links a {
+      font-family: var(--fuente-etiq);
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--crema);
+      text-decoration: none;
+      padding: .3rem 0;
+      position: relative;
+      transition: color .25s;
+    }
+
+    .navbar__links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--verde-menta);
+      transition: width .3s;
+    }
+    .navbar__links a:hover { color: var(--verde-menta); }
+    .navbar__links a:hover::after { width: 100%; }
+
+    /* hamburger */
+    .navbar__toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .navbar__toggle span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--crema);
+      border-radius: 2px;
+      transition: .3s;
+    }
+
+    /* ───────── HERO ───────── */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      background: var(--verde-oscuro);
+    }
+
+    /* capa de textura vegetal */
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(82,183,136,.22) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 15% 80%, rgba(45,106,79,.5) 0%, transparent 60%),
+        linear-gradient(160deg, #0d2418 0%, #1a3a2a 45%, #22503a 100%);
+    }
+
+    /* círculo decorativo */
+    .hero__circle {
+      position: absolute;
+      top: -12%;
+      right: -6%;
+      width: clamp(280px, 42vw, 620px);
+      height: clamp(280px, 42vw, 620px);
+      border-radius: 50%;
+      border: 1px solid rgba(149,213,178,.18);
+      box-shadow:
+        inset 0 0 80px rgba(149,213,178,.08),
+        0 0 120px rgba(82,183,136,.12);
+    }
+    .hero__circle::before {
+      content: '';
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(149,213,178,.1);
+    }
+
+    /* hojas SVG decorativas */
+    .hero__leaf {
+      position: absolute;
+      opacity: .12;
+      fill: var(--verde-claro);
+    }
+    .hero__leaf--1 { width: 220px; bottom: 10%; left: -3%; transform: rotate(-20deg); }
+    .hero__leaf--2 { width: 140px; top: 8%; right: 28%; transform: rotate(35deg); opacity: .08; }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      padding: clamp(2rem, 6vw, 6rem) clamp(1.5rem, 6%, 8rem);
+      padding-top: 0;
+      max-width: 900px;
+    }
+
+    .hero__issue {
+      display: inline-block;
+      font-family: var(--fuente-etiq);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--tierra-claro);
+      border: 1px solid rgba(196,165,53,.4);
+      padding: .35rem .9rem;
+      margin-bottom: 1.6rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero__title {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(2.4rem, 7vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.02;
+      color: var(--blanco);
+      margin-bottom: 1.4rem;
+      letter-spacing: -.02em;
+    }
+
+    .hero__title em {
+      font-style: italic;
+      color: var(--verde-menta);
+    }
+
+    .hero__divider {
+      width: clamp(60px, 8vw, 120px);
+      height: 3px;
+      background: linear-gradient(90deg, var(--tierra-claro), transparent);
+      margin-bottom: 1.6rem;
+    }
+
+    .hero__slogan {
+      font-family: var(--fuente-cuerpo);
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      font-weight: 300;
+      color: rgba(245,240,232,.75);
+      letter-spacing: .04em;
+      font-style: italic;
+      max-width: 520px;
+      margin-bottom: 3rem;
+      line-height: 1.7;
+    }
+
+    .hero__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      background: var(--verde-claro);
+      color: var(--verde-oscuro);
+      font-family: var(--fuente-etiq);
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: .9rem 2rem;
+      border-radius: var(--radio);
+      box-shadow: var(--sombra-md);
+      transition: background .25s, transform .2s;
+    }
+    .hero__cta:hover { background: var(--verde-menta); transform: translateY(-2px); }
+
+    /* franja inferior del hero con secciones */
+    .hero__tags {
+      position: relative;
+      z-index: 2;
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(149,213,178,.15);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .hero__tag-item {
+      flex: 1 1 140px;
+      text-align: center;
+      padding: .9rem 1rem;
+      font-family: var(--fuente-etiq);
+      font-size: .75rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,.6);
+      border-right: 1px solid rgba(149,213,178,.12);
+      transition: color .25s, background .25s;
+      text-decoration: none;
+      display: block;
+    }
+    .hero__tag-item:last-child { border-right: none; }
+    .hero__tag-item:hover {
+      color: var(--verde-menta);
+      background: rgba(82,183,136,.08);
+    }
+
+    /* ───────── LAYOUT REVISTA ───────── */
+    .revista {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 5% 4rem;
+    }
+
+    /* cabecera de sección */
+    .seccion {
+      padding: clamp(3rem, 6vw, 6rem) 0 2rem;
+      border-top: 1px solid var(--crema-oscura);
+    }
+
+    .seccion__header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .seccion__num {
+      font-family: var(--fuente-etiq);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      color: var(--verde-claro);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .seccion__titulo {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--verde-oscuro);
+      line-height: 1.1;
+    }
+
+    .seccion__linea {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--verde-claro), transparent);
+      min-width: 40px;
+      margin-left: .5rem;
+      align-self: center;
+    }
+
+    /* ───────── GRIDS ───────── */
+    .grid-principal {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    /* tarjeta grande (ocupa 2 columnas) */
+    .card {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      overflow: hidden;
+      box-shadow: var(--sombra-sm);
+      transition: transform .3s, box-shadow .3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--sombra-md); }
+
+    .card--grande { grid-column: span 2; flex-direction: row; }
+
+    .card__img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+    }
+    .card--grande .card__img {
+      width: 55%;
+      aspect-ratio: auto;
+      flex-shrink: 0;
+    }
+
+    .card__body {
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card__etiqueta {
+      font-family: var(--fuente-etiq);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--verde-claro);
+      margin-bottom: .6rem;
+    }
+
+    .card__titulo {
+      font-family: var(--fuente-titulo);
+      font-size: clamp(1rem, 1.8vw, 1.3rem);
+      font-weight: 700;
+      color: var(--verde-oscuro);
+      line-height: 1.25;
+      margin-bottom: .7rem;
+    }
+
+    .card__texto {
+      font-size: .88rem;
+      line-height: 1.7;
+      color: var(--gris-suave);
+      flex: 1;
+    }
+
+    .card__stat {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      margin-top: 1rem;
+      font-family: var(--fuente-etiq);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      color: var(--tierra);
+      font-weight: 600;
+    }
+
+    /* ───────── SECCIÓN 1: NOTICIA VERDE ───────── */
+    #noticia-verde .card--grande .card__img-wrap {
+      width: 55%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #1a3a2a, #2d6a4f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+    }
+
+    /* ───────── SECCIÓN 2: ECOTIPS ───────── */
+    .ecotips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .tip-card {
+      background: var(--verde-oscuro);
+      border-radius: var(--radio);
+      padding: 2rem 1.8rem;
+      color: var(--crema);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--sombra-sm);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .tip-card:hover { transform: translateY(-4px); box-shadow: var(--sombra-lg); }
+
+    .tip-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      background: rgba(149,213,178,.08);
+    }
+
+    .tip-card__icono {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .tip-card__titulo {
+      font-family: var(--fuente-titulo);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--verde-menta);
+      margin-bottom: .8rem;
+    }
+
+    .tip-card__lista {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+
+    .tip-card__lista li {
+      font-size: .84rem;
+      line-height: 1.55;
+      color: rgba(245,240,232,.82);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .tip-card__lista li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--verde-claro);
+      font-size: .8rem;
+    }
+
+    /* ───────── SECCIÓN 3: HÉROES ───────── */
+    .heroes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .heroe-card {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      overflow: hidden;
+      box-shadow: var(--sombra-sm);
+      transition: transform .3s, box-shadow .3s;
+      border-left: 4px solid var(--verde-claro);
+    }
+    .heroe-card:hover { transform: translateY(-4px); box-shadow: var(--sombra-md); }
+
+    .heroe-card__top {
+      background: linear-gradient(135deg, var(--verde-medio), var(--verde-oscuro));
+      padding: 1.8rem 1.6rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .heroe-card__avatar {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(149,213,178,.2);
+      border: 2px solid rgba(149,213,178,.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+
+    .heroe-card__nombre {
+      font-family: var(--fuente-titulo);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--crema);
+    }
+
+    .heroe-card__lugar {
+      font-family: var(--fuente-etiq);
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--verde-menta);
+      margin-top: .2rem;
+    }
+
+    .heroe-card__cuerpo {
+      padding: 1.2rem 1.6rem 1.5rem;
+    }
+
+    .heroe-card__historia {
+      font-size: .87rem;
+      line-height: 1.7;
+      color: var(--gris-suave);
+    }
+
+    .heroe-card__logro {
+      margin-top: .9rem;
+      display: inline-block;
+      background: var(--crema-oscura);
+      color: var(--verde-oscuro);
+      font-family: var(--fuente-etiq);
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .3rem .8rem;
+      border-radius: 2rem;
+    }
+
+    /* ───────── SECCIÓN 4: ¿SABÍAS QUE? ───────── */
+    .sabias-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .dato-card {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      padding: 1.8rem 2rem;
+      box-shadow: var(--sombra-sm);
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      transition: transform .3s, box-shadow .3s;
+      border-bottom: 3px solid var(--verde-claro);
+    }
+    .dato-card:hover { transform: translateY(-3px); box-shadow: var(--sombra-md); }
+
+    .dato-card__num {
+      font-family: var(--fuente-titulo);
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--verde-menta);
+      line-height: 1;
+      flex-shrink: 0;
+      min-width: 48px;
+    }
+
+    .dato-card__titulo {
+      font-family: var(--fuente-titulo);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--verde-oscuro);
+      margin-bottom: .5rem;
+    }
+
+    .dato-card__texto {
+      font-size: .87rem;
+      line-height: 1.7;
+      color: var(--gris-suave);
+    }
+
+    .dato-card__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      margin-top: .8rem;
+      font-family: var(--fuente-etiq);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--tierra);
+      background: rgba(196,165,53,.12);
+      padding: .25rem .7rem;
+      border-radius: 2rem;
+    }
+
+    /* ───────── FOOTER ───────── */
+    .footer {
+      background: var(--verde-oscuro);
+      color: rgba(245,240,232,.5);
+      text-align: center;
+      padding: 2rem;
+      font-family: var(--fuente-etiq);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border-top: 3px solid var(--tierra-claro);
+    }
+
+    /* ───────── RESPONSIVE ───────── */
+    @media (max-width: 900px) {
+      .grid-principal,
+      .ecotips-grid,
+      .heroes-grid { grid-template-columns: 1fr 1fr; }
+      .card--grande { grid-column: span 2; flex-direction: column; }
+      .card--grande .card__img { width: 100%; aspect-ratio: 16/9; }
+      #noticia-verde .card--grande .card__img-wrap { width: 100%; min-height: 180px; }
+      .sabias-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .navbar__links { display: none; flex-direction: column; position: absolute; top: 58px; left: 0; right: 0; background: var(--verde-oscuro); padding: 1rem 5%; gap: .5rem; }
+      .navbar__links.open { display: flex; }
+      .navbar__toggle { display: flex; }
+      .navbar { position: sticky; }
+      .grid-principal,
+      .ecotips-grid,
+      .heroes-grid,
+      .sabias-grid { grid-template-columns: 1fr; }
+      .card--grande { grid-column: span 1; }
+      .hero__tags { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <nav class="navbar" role="navigation" aria-label="Menú principal">
+    <div class="navbar__logo">🌿 Planeta Diario</div>
+    <ul class="navbar__links" id="navLinks">
+      <li><a href="#noticia-verde">Noticia Verde</a></li>
+      <li><a href="#ecotips">Ecotips</a></li>
+      <li><a href="#heroes">Héroes del Planeta</a></li>
+      <li><a href="#sabias-que">¿Sabías Que?</a></li>
+    </ul>
+    <button class="navbar__toggle" id="menuToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <header class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__circle"></div>
+
+    <!-- hojas decorativas SVG -->
+    <svg class="hero__leaf hero__leaf--1" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 290 C20 200 10 100 100 10 C190 100 180 200 100 290Z" />
+      <path d="M100 290 L100 10" stroke="rgba(255,255,255,.3)" stroke-width="1.5" fill="none"/>
+    </svg>
+    <svg class="hero__leaf hero__leaf--2" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 290 C20 200 10 100 100 10 C190 100 180 200 100 290Z" />
+    </svg>
+
+    <div class="hero__content">
+      <div class="hero__issue">Edición Mensual · Medio Ambiente &amp; Vida</div>
+      <h1 class="hero__title">
+        Cuidado del <em>Planeta</em><br>en la vida diaria
+      </h1>
+      <div class="hero__divider"></div>
+      <p class="hero__slogan">
+        Pequeñas acciones, grandes cambios para el planeta.
+      </p>
+      <a href="#noticia-verde" class="hero__cta">
+        <span>Leer revista</span>
+        <span>↓</span>
+      </a>
+    </div>
+
+    <!-- barra de secciones inferior -->
+    <div class="hero__tags" role="navigation" aria-label="Secciones">
+      <a href="#noticia-verde" class="hero__tag-item">🌍 Noticia Verde</a>
+      <a href="#ecotips"       class="hero__tag-item">💧 Ecotips</a>
+      <a href="#heroes"        class="hero__tag-item">🌱 Héroes del Planeta</a>
+      <a href="#sabias-que"    class="hero__tag-item">🦋 ¿Sabías Que?</a>
+    </div>
+  </header>
+
+  <!-- ═══════════════ CONTENIDO ═══════════════ -->
+  <main class="revista">
+
+    <!-- ─── SECCIÓN 1: NOTICIA VERDE ─── -->
+    <section id="noticia-verde" class="seccion">
+      <div class="seccion__header">
+        <span class="seccion__num">01</span>
+        <h2 class="seccion__titulo">Noticia Verde</h2>
+        <div class="seccion__linea"></div>
+      </div>
+
+      <div class="grid-principal">
+        <!-- Tarjeta grande -->
+        <article class="card card--grande">
+          <div class="card__img-wrap" style="width:55%;flex-shrink:0;background:linear-gradient(135deg,#1a3a2a,#0d4f2e);display:flex;align-items:center;justify-content:center;font-size:5.5rem;">
+            🌍
+          </div>
+          <div class="card__body">
+            <div class="card__etiqueta">Informe Especial</div>
+            <h3 class="card__titulo">El planeta en números: lo que los datos nos dicen hoy</h3>
+            <p class="card__texto">
+              La temperatura global ha aumentado 1.1 °C respecto a la era preindustrial. Los océanos absorben el 90 % del calor excedente. Los últimos diez años han sido los más calurosos en la historia moderna. El IPCC advierte que superar 1.5 °C tendría consecuencias irreversibles para los ecosistemas costeros y las comunidades más vulnerables del mundo.
+            </p>
+            <div class="card__stat">🌡️ +1.1 °C sobre niveles preindustriales · IPCC 2024</div>
+          </div>
+        </article>
+
+        <!-- Tarjeta pequeña 1 -->
+        <article class="card">
+          <div style="background:linear-gradient(135deg,#2d6a4f,#52b788);height:130px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;">🏭</div>
+          <div class="card__body">
+            <div class="card__etiqueta">Contaminación del Aire</div>
+            <h3 class="card__titulo">7 millones de muertes al año por aire contaminado</h3>
+            <p class="card__texto">La OMS señala que el 99 % de la población mundial respira aire que supera los límites seguros. Las partículas finas (PM2.5) penetran en los pulmones y el torrente sanguíneo causando enfermedades cardíacas y respiratorias.</p>
+            <div class="card__stat">🌬️ Fuente: OMS 2024</div>
+          </div>
+        </article>
+
+        <!-- Tarjeta pequeña 2 -->
+        <article class="card">
+          <div style="background:linear-gradient(135deg,#0d4f2e,#1a3a2a);height:130px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;">🌊</div>
+          <div class="card__body">
+            <div class="card__etiqueta">Océanos en Crisis</div>
+            <h3 class="card__titulo">14 millones de toneladas de plástico terminan en el mar cada año</h3>
+            <p class="card__texto">El microplástico ya se ha encontrado en la cadena alimentaria humana, en el fondo del océano más profundo y hasta en el aire que respiramos. Los arrecifes de coral han perdido el 50 % de su cobertura en 30 años.</p>
+            <div class="card__stat">♻️ Fuente: UNEP 2024</div>
+          </div>
+        </article>
+
+        <!-- Tarjeta pequeña 3 -->
+        <article class="card">
+          <div style="background:linear-gradient(135deg,#2d6a4f,#1a3a2a);height:130px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;">🌳</div>
+          <div class="card__body">
+            <div class="card__etiqueta">Deforestación</div>
+            <h3 class="card__titulo">Se pierden 4.7 millones de ha de bosque cada año</h3>
+            <p class="card__texto">La deforestación representa el 10 % de las emisiones globales de CO₂. Brasil, Indonesia y la República del Congo concentran las mayores pérdidas. Los bosques tropicales albergan el 50 % de las especies del planeta.</p>
+            <div class="card__stat">🍃 Fuente: FAO 2024</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ─── SECCIÓN 2: ECOTIPS ─── -->
+    <section id="ecotips" class="seccion">
+      <div class="seccion__header">
+        <span class="seccion__num">02</span>
+        <h2 class="seccion__titulo">Ecotips</h2>
+        <div class="seccion__linea"></div>
+      </div>
+
+      <div class="ecotips-grid">
+        <!-- Agua -->
+        <div class="tip-card">
+          <span class="tip-card__icono">💧</span>
+          <div class="tip-card__titulo">Cómo cuidar el agua</div>
+          <ul class="tip-card__lista">
+            <li>Cierra la llave mientras te cepillas los dientes: ahorras hasta 12 litros por minuto.</li>
+            <li>Instala aireadores en tus grifos para reducir el caudal sin perder presión.</li>
+            <li>Recoge el agua fría antes de que salga caliente de la ducha; úsala para regar plantas.</li>
+            <li>Repara fugas de inmediato: una gota por segundo desperdicia 11,000 litros al año.</li>
+            <li>Prefiere la ducha al baño de tina: ahorras hasta 150 litros por baño.</li>
+          </ul>
+        </div>
+
+        <!-- Reciclaje -->
+        <div class="tip-card">
+          <span class="tip-card__icono">♻️</span>
+          <div class="tip-card__titulo">Cómo reciclar correctamente</div>
+          <ul class="tip-card__lista">
+            <li>Enjuaga envases de vidrio, plástico y lata antes de depositarlos: la suciedad contamina lotes completos.</li>
+            <li>Aplasta botellas y cajas para ahorrar espacio en los contenedores de reciclaje.</li>
+            <li>Separa el papel mojado o aceitoso (como cajas de pizza) al contenedor orgánico, no al de papel.</li>
+            <li>Lleva las pilas, baterías y electrónicos a puntos de acopio especializados.</li>
+            <li>Aprende los colores de contenedores de tu municipio: verde, azul y amarillo varían por región.</li>
+          </ul>
+        </div>
+
+        <!-- Plástico -->
+        <div class="tip-card">
+          <span class="tip-card__icono">🛍️</span>
+          <div class="tip-card__titulo">Cómo reducir el plástico</div>
+          <ul class="tip-card__lista">
+            <li>Lleva siempre una bolsa de tela reutilizable; un plástico de un solo uso tarda 500 años en degradarse.</li>
+            <li>Elige productos con envases de vidrio o cartón reciclado en lugar de plástico.</li>
+            <li>Usa una botella metálica o de vidrio y un termos: evitas cientos de botellas desechables al año.</li>
+            <li>Opta por pastillas de jabón, shampoo sólido y productos de limpieza en polvo para reducir empaques.</li>
+            <li>Di no a los popotes y cubiertos plásticos; carga tu propio set de bambú o acero inoxidable.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SECCIÓN 3: HÉROES DEL PLANETA ─── -->
+    <section id="heroes" class="seccion">
+      <div class="seccion__header">
+        <span class="seccion__num">03</span>
+        <h2 class="seccion__titulo">Héroes del Planeta</h2>
+        <div class="seccion__linea"></div>
+      </div>
+
+      <div class="heroes-grid">
+        <article class="heroe-card">
+          <div class="heroe-card__top">
+            <div class="heroe-card__avatar">👩‍🌾</div>
+            <div>
+              <div class="heroe-card__nombre">Wangari Maathai</div>
+              <div class="heroe-card__lugar">📍 Kenia, África</div>
+            </div>
+          </div>
+          <div class="heroe-card__cuerpo">
+            <p class="heroe-card__historia">Fundadora del Movimiento Cinturón Verde, movilizó a mujeres rurales para plantar más de 51 millones de árboles en Kenia. Su lucha combinó la reforestación con los derechos humanos y la igualdad de género, demostrando que restaurar la tierra y empoderar comunidades son una misma acción.</p>
+            <span class="heroe-card__logro">🏆 Premio Nobel de la Paz 2004</span>
+          </div>
+        </article>
+
+        <article class="heroe-card">
+          <div class="heroe-card__top">
+            <div class="heroe-card__avatar">👦</div>
+            <div>
+              <div class="heroe-card__nombre">Felix Finkbeiner</div>
+              <div class="heroe-card__lugar">📍 Alemania / Global</div>
+            </div>
+          </div>
+          <div class="heroe-card__cuerpo">
+            <p class="heroe-card__historia">A los 9 años presentó un proyecto escolar y lanzó "Plant-for-the-Planet", una organización que ha logrado plantar más de 14 mil millones de árboles en todo el mundo. Su mensaje es claro: los jóvenes no solo heredarán el planeta; son quienes lo salvarán.</p>
+            <span class="heroe-card__logro">🌳 14 mil millones de árboles plantados</span>
+          </div>
+        </article>
+
+        <article class="heroe-card">
+          <div class="heroe-card__top">
+            <div class="heroe-card__avatar">🧑‍🤝‍🧑</div>
+            <div>
+              <div class="heroe-card__nombre">Ocean Cleanup Colectivo</div>
+              <div class="heroe-card__lugar">📍 Costas de México</div>
+            </div>
+          </div>
+          <div class="heroe-card__cuerpo">
+            <p class="heroe-card__historia">Una red de voluntarios costeros que cada fin de semana limpia playas y ríos en Oaxaca, Veracruz y Yucatán. Han recolectado más de 80 toneladas de residuos en tres años, desarrollando además mapas comunitarios de zonas de riesgo de contaminación.</p>
+            <span class="heroe-card__logro">🌊 80 toneladas de residuos recolectados</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ─── SECCIÓN 4: ¿SABÍAS QUE? ─── -->
+    <section id="sabias-que" class="seccion">
+      <div class="seccion__header">
+        <span class="seccion__num">04</span>
+        <h2 class="seccion__titulo">¿Sabías Que?</h2>
+        <div class="seccion__linea"></div>
+      </div>
+
+      <div class="sabias-grid">
+        <div class="dato-card">
+          <div class="dato-card__num">01</div>
+          <div>
+            <div class="dato-card__titulo">El árbol más anciano del mundo tiene más de 5,000 años</div>
+            <p class="dato-card__texto">Matusalén, un pino bristlecone que crece en las Montañas Blancas de California, es el organismo vivo individual más antiguo conocido. Sobrevivió glaciaciones, sequías e incluso el surgimiento y caída de civilizaciones completas.</p>
+            <span class="dato-card__badge">🌲 Dato de la Naturaleza</span>
+          </div>
+        </div>
+
+        <div class="dato-card">
+          <div class="dato-card__num">02</div>
+          <div>
+            <div class="dato-card__titulo">Solo el 4 % de los mamíferos del planeta son silvestres</div>
+            <p class="dato-card__texto">El 96 % restante está compuesto por humanos y animales de ganadería. Este dato refleja la magnitud de la transformación que hemos causado en los ecosistemas en apenas dos siglos de industrialización masiva.</p>
+            <span class="dato-card__badge">🐘 Dato de Biodiversidad</span>
+          </div>
+        </div>
+
+        <div class="dato-card">
+          <div class="dato-card__num">03</div>
+          <div>
+            <div class="dato-card__titulo">El axolote mexicano puede regenerar órganos completos</div>
+            <p class="dato-card__texto">Esta salamandra endémica del lago de Xochimilco regenera extremidades, partes del corazón, pulmones e incluso tejido cerebral. Sin embargo, está en peligro crítico de extinción por la urbanización y la contaminación del agua en la Ciudad de México.</p>
+            <span class="dato-card__badge">🦎 Especie en Peligro</span>
+          </div>
+        </div>
+
+        <div class="dato-card">
+          <div class="dato-card__num">04</div>
+          <div>
+            <div class="dato-card__titulo">Los hongos forman la internet del bosque</div>
+            <p class="dato-card__texto">La red micelial conecta los árboles subterráneamente, permitiéndoles intercambiar nutrientes, agua y señales de advertencia ante plagas. Los árboles madre envían azúcares a las plántulas a través de esta red para ayudarlas a sobrevivir en la sombra.</p>
+            <span class="dato-card__badge">🍄 Dato de la Naturaleza</span>
+          </div>
+        </div>
+
+        <div class="dato-card">
+          <div class="dato-card__num">05</div>
+          <div>
+            <div class="dato-card__titulo">El vaquita marina: el mamífero marino más amenazado</div>
+            <p class="dato-card__texto">Solo quedan menos de 10 ejemplares de vaquita marina en el mundo, confinados al norte del Golfo de California. Esta pequeña marsopa enfrenta la extinción principalmente por quedar atrapada en redes de pesca ilegales de totoaba.</p>
+            <span class="dato-card__badge">🐬 Especie Crítica</span>
+          </div>
+        </div>
+
+        <div class="dato-card">
+          <div class="dato-card__num">06</div>
+          <div>
+            <div class="dato-card__titulo">Un solo aguacate requiere 320 litros de agua para producirse</div>
+            <p class="dato-card__texto">La huella hídrica de los alimentos es una forma invisible de consumir agua. El café necesita 140 litros por taza; una hamburguesa, 2,400 litros. Conocer estas cifras nos ayuda a tomar decisiones más conscientes en nuestra dieta diaria.</p>
+            <span class="dato-card__badge">💧 Dato del Agua</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    🌿 Planeta Diario · Revista Digital de Medio Ambiente · Cuidado del Planeta en la Vida Diaria
+  </footer>
+
+  <script>
+    // Toggle menú móvil
+    const toggle = document.getElementById('menuToggle');
+    const links  = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      links.classList.toggle('open');
+    });
+    // Cerrar al hacer clic en un enlace
+    links.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => links.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
